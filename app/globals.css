@@ -1,0 +1,398 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Updated color palette for real estate platform */
+  --background: #0a0a0f;
+  --foreground: oklch(0.96 0.01 106);
+  --card: rgba(18,18,26,0.9);
+  --card-foreground: oklch(0.15 0.02 258);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.15 0.02 258);
+  --primary: oklch(0.45 0.15 258);
+  --primary-foreground: oklch(0.98 0.01 106);
+  --secondary: oklch(0.96 0.01 106);
+  --secondary-foreground: oklch(0.15 0.02 258);
+  --muted: oklch(0.96 0.01 106);
+  --muted-foreground: oklch(0.55 0.02 258);
+  --accent: #1f1f2e;
+  --accent-foreground: oklch(0.98 0.01 106);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.98 0.01 106);
+  --border: rgba(255,255,255,0.06);
+  --input: rgba(255,255,255,0.06);
+  --ring: oklch(0.45 0.15 258);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+  /* Neon theme accents */
+  --neon-blue: #00ffff;
+  --neon-pink: #ff00ff;
+  --neon-green: #39ff14;
+}
+
+.dark {
+  /* Updated dark mode colors for real estate platform */
+  --background: radial-gradient(1200px 800px at 20% -10%, rgba(0,255,255,0.06), transparent 60%), radial-gradient(1200px 800px at 120% 120%, rgba(255,0,255,0.06), transparent 60%), #08080d;
+  --foreground: oklch(0.97 0.01 106);
+  --card: rgba(16,16,24,0.92);
+  --card-foreground: oklch(0.95 0.01 106);
+  --popover: oklch(0.12 0.01 258);
+  --popover-foreground: oklch(0.95 0.01 106);
+  --primary: oklch(0.65 0.15 258);
+  --primary-foreground: oklch(0.08 0.01 258);
+  --secondary: oklch(0.18 0.01 258);
+  --secondary-foreground: oklch(0.95 0.01 106);
+  --muted: oklch(0.18 0.01 258);
+  --muted-foreground: oklch(0.65 0.02 258);
+  --accent: oklch(0.75 0.12 35);
+  --accent-foreground: oklch(0.08 0.01 258);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.95 0.01 106);
+  --border: oklch(0.18 0.01 258);
+  --input: oklch(0.18 0.01 258);
+  --ring: oklch(0.65 0.15 258);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@layer components {
+  /* Neon card shell */
+  .neon-card {
+    border-radius: var(--radius-xl);
+    background: color-mix(in oklab, var(--card) 88%, transparent);
+    border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+    box-shadow: 0 10px 30px -12px rgba(0,0,0,.5);
+  }
+  .neon-card-inner {
+    padding: 18px 16px;
+    position: relative;
+    border-radius: inherit;
+    transition: box-shadow 250ms ease, border-color 250ms ease, transform 250ms ease;
+  }
+  .glow-blue { box-shadow: 0 0 0 1px color-mix(in oklab, var(--neon-blue) 50%, transparent), 0 0 24px -2px color-mix(in oklab, var(--neon-blue) 80%, transparent) inset, 0 6px 24px -6px color-mix(in oklab, var(--neon-blue) 70%, transparent); border-color: color-mix(in oklab, var(--neon-blue) 60%, transparent); }
+  .glow-pink { box-shadow: 0 0 0 1px color-mix(in oklab, var(--neon-pink) 50%, transparent), 0 0 24px -2px color-mix(in oklab, var(--neon-pink) 80%, transparent) inset, 0 6px 24px -6px color-mix(in oklab, var(--neon-pink) 70%, transparent); border-color: color-mix(in oklab, var(--neon-pink) 60%, transparent); }
+  .glow-green { box-shadow: 0 0 0 1px color-mix(in oklab, var(--neon-green) 50%, transparent), 0 0 24px -2px color-mix(in oklab, var(--neon-green) 80%, transparent) inset, 0 6px 24px -6px color-mix(in oklab, var(--neon-green) 70%, transparent); border-color: color-mix(in oklab, var(--neon-green) 60%, transparent); }
+
+  /* Neon buttons */
+  .neon-btn {
+    border: 1px solid color-mix(in oklab, var(--neon-blue) 60%, transparent);
+    color: var(--neon-blue);
+    text-shadow: 0 0 6px color-mix(in oklab, var(--neon-blue) 60%, transparent);
+    box-shadow: 0 0 8px -2px color-mix(in oklab, var(--neon-blue) 50%, transparent);
+  }
+  .neon-btn:hover {
+    filter: brightness(1.1);
+    box-shadow: 0 0 14px 0 color-mix(in oklab, var(--neon-blue) 65%, transparent), 0 8px 24px -10px rgba(0,0,0,.6);
+    transform: translateY(-1px);
+  }
+  /* Neon background panels */
+  .neon-panel { position: relative; overflow: hidden; isolation: isolate; }
+  .neon-panel::before {
+    content: "";
+    position: absolute;
+    inset: -20%;
+    background: radial-gradient(420px 220px at 20% 0%, color-mix(in oklab, var(--np-color, var(--neon-blue)) 30%, transparent), transparent 60%),
+                radial-gradient(380px 220px at 100% 100%, color-mix(in oklab, var(--np-color, var(--neon-blue)) 18%, transparent), transparent 70%);
+    filter: blur(24px) saturate(120%);
+    opacity: .25;
+    transform: translateZ(0);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .neon-panel:hover::before { opacity: .35; }
+  .np-blue { --np-color: var(--neon-blue); }
+  .np-pink { --np-color: var(--neon-pink); }
+  .np-green { --np-color: var(--neon-green); }
+
+  /* Square neon boxes */
+  .square-box {
+    width: 150px;
+    height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: radial-gradient(200px 160px at 50% 50%, rgba(0,255,255,0.08), transparent 60%), var(--card);
+    border: 2px solid var(--border);
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, border-radius 220ms ease, filter 220ms ease;
+  }
+  .square-box:hover { transform: scale(1.06); border-radius: 18px; }
+  .sb-blue:hover { border-color: var(--neon-blue); box-shadow: 0 0 20px var(--neon-blue); }
+  .sb-pink:hover { border-color: var(--neon-pink); box-shadow: 0 0 20px var(--neon-pink); }
+  .sb-green:hover { border-color: var(--neon-green); box-shadow: 0 0 20px var(--neon-green); }
+  .square-box .icon { transition: transform 220ms ease, filter 220ms ease; }
+  .square-box:hover .icon { transform: scale(1.12); filter: drop-shadow(0 0 10px currentColor) brightness(1.2); }
+
+  /* Pink deluxe effect */
+  .sb-pink {
+    background:
+      radial-gradient(160px 120px at 60% 40%, rgba(255,0,255,0.12), transparent 60%),
+      radial-gradient(140px 120px at 20% 80%, rgba(0,255,255,0.08), transparent 60%),
+      var(--card);
+    position: relative;
+  }
+  .sb-pink::after {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: conic-gradient(from 0deg, #ff00ff33, #00ffff33, #39ff1433, #ff00ff33);
+    filter: blur(18px);
+    opacity: 0;
+    transition: opacity 220ms ease;
+    z-index: -1;
+  }
+  .sb-pink:hover::after { opacity: .6; }
+  .sb-pink:hover { transform: scale(1.08) rotate(1deg); }
+
+  /* Label under square boxes */
+  .square-label { font-size: 12px; color: var(--muted-foreground); margin-top: 8px; text-align: center; }
+  .square-wrap { display: grid; place-items: center; gap: 6px; }
+
+  /* Edge neon (side-wise glow) */
+  .edge-neon { position: relative; overflow: hidden; }
+  .edge-neon::before,
+  .edge-neon::after {
+    content: "";
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    width: 10px;
+    filter: blur(10px);
+    opacity: .6;
+    pointer-events: none;
+  }
+  .edge-neon::before {
+    left: -6px;
+    background: linear-gradient(180deg, transparent, var(--neon-blue), transparent);
+  }
+  .edge-neon::after {
+    right: -6px;
+    background: linear-gradient(180deg, transparent, var(--neon-pink), transparent);
+  }
+
+  /* Neon title */
+  .neon-title {
+    color: #e9e9ff;
+    text-shadow: 0 0 8px rgba(0,255,255,.25), 0 0 18px rgba(255,0,255,.15);
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body { background: var(--background); color: var(--foreground); }
+  .cta-square {
+    position: relative;
+    border-radius: 16px;
+    background:
+      radial-gradient(520px 300px at 10% 0%, rgba(0,255,255,0.22), transparent 60%),
+      radial-gradient(560px 320px at 110% 120%, rgba(255,0,255,0.22), transparent 60%),
+      linear-gradient(135deg, #115a73 0%, #17233e 55%, #4a1f58 100%);
+    box-shadow: 0 0 36px rgba(0,255,255,0.35), 0 0 36px rgba(255,0,255,0.28) inset, 0 8px 40px rgba(0,0,0,.45);
+    border: 1px solid rgba(255,255,255,0.08);
+  }
+  .cta-square::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    background: linear-gradient(90deg, rgba(0,255,255,.55), rgba(255,0,255,.45), rgba(57,255,20,.4));
+    filter: blur(26px);
+    opacity: .85;
+    z-index: -1;
+  }
+
+  /* Quadratic neon buttons */
+  .btn-quad {
+    border-radius: 10px !important;
+    border: 1px solid rgba(255,255,255,0.24);
+    box-shadow: 0 0 18px rgba(0,255,255,0.35);
+    backdrop-filter: blur(2px);
+  }
+  .btn-quad:hover { box-shadow: 0 0 22px rgba(255,0,255,0.5); }
+}
+
+/* ---------------------------------------------
+   Global enhancements: smooth scroll, transitions
+---------------------------------------------- */
+html {
+  scroll-behavior: smooth;
+}
+
+@layer base {
+  :where(h1, h2, h3, h4) {
+    @apply tracking-tight;
+  }
+
+  :where(a, button) {
+    transition: color 200ms ease, background-color 200ms ease, border-color 200ms ease, transform 200ms ease, box-shadow 200ms ease, opacity 200ms ease;
+  }
+}
+
+/* ---------------------------------------------
+   Forms: rounded inputs, subtle bg, clear focus
+---------------------------------------------- */
+@layer components {
+  .input, input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+    @apply rounded-lg bg-input/40 border border-input px-4 py-2 text-sm shadow-xs placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:border-ring/60 transition-colors;
+  }
+
+  .input-success {
+    @apply border-green-500/60 ring-2 ring-green-500/20;
+    animation: pulse-success 600ms ease;
+  }
+  .input-error {
+    @apply border-destructive/70 ring-2 ring-destructive/20;
+    animation: shake-error 300ms ease;
+  }
+}
+
+/* ---------------------------------------------
+   Buttons: subtle gradients, hover/active states
+---------------------------------------------- */
+@layer components {
+  .btn-elevated {
+    background: linear-gradient(180deg, color-mix(in oklab, var(--primary) 88%, white) 0%, var(--primary) 100%);
+    box-shadow: 0 6px 14px -6px color-mix(in oklab, var(--primary) 24%, transparent);
+  }
+  .btn-elevated:hover { transform: translateY(-1px); }
+  .btn-elevated:active { transform: translateY(0); filter: brightness(0.98); }
+}
+
+/* ---------------------------------------------
+   Animations: fade/slide, zoom, skeleton, loaders
+---------------------------------------------- */
+@layer utilities {
+  .will-fade { will-change: opacity, transform; }
+  .neon-focus:focus-visible { outline: 2px solid var(--neon-pink); outline-offset: 2px; }
+  .icon-pulse { animation: pulse-glow 1.8s ease-in-out infinite; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0 }
+  to { opacity: 1 }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(12px) }
+  to { opacity: 1; transform: translateY(0) }
+}
+@keyframes zoom-in {
+  from { opacity: 0; transform: scale(0.98) }
+  to { opacity: 1; transform: scale(1) }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0 }
+  100% { background-position: 200% 0 }
+}
+@keyframes pulse-glow {
+  0% { filter: drop-shadow(0 0 0 color-mix(in oklab, var(--neon-blue) 0%, transparent)); }
+  50% { filter: drop-shadow(0 0 8px color-mix(in oklab, var(--neon-blue) 80%, transparent)); }
+  100% { filter: drop-shadow(0 0 0 color-mix(in oklab, var(--neon-blue) 0%, transparent)); }
+}
+@keyframes pulse-success {
+  0% { box-shadow: 0 0 0 0 rgba(34,197,94,.2) }
+  100% { box-shadow: 0 0 0 10px rgba(34,197,94,0) }
+}
+@keyframes shake-error {
+  0%, 100% { transform: translateX(0) }
+  20% { transform: translateX(-3px) }
+  40% { transform: translateX(3px) }
+  60% { transform: translateX(-2px) }
+  80% { transform: translateX(2px) }
+}
+
+/* Reveal helpers */
+.reveal { opacity: 0; transform: translateY(8px); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); animation: fade-up 500ms ease both; }
+.reveal-zoom { opacity: 0; transform: scale(.98); }
+.reveal-zoom.is-visible { opacity: 1; transform: scale(1); animation: zoom-in 400ms ease both; }
+
+/* Image hover zoom */
+.img-zoom { overflow: hidden; }
+.img-zoom img { transition: transform 400ms ease; transform-origin: center; }
+.img-zoom:hover img { transform: scale(1.04); }
+
+/* Lazy image fade-in */
+.img-fade-in { opacity: 0; }
+.img-fade-in.is-loaded { opacity: 1; transition: opacity 500ms ease; }
+
+/* Skeleton utility */
+.skeleton {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--input) 92%, transparent) 25%, color-mix(in oklab, var(--input) 100%, white) 50%, color-mix(in oklab, var(--input) 92%, transparent) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.2s ease-in-out infinite;
+  border-radius: var(--radius-lg);
+}
+
+/* Responsive tweaks */
+@media (max-width: 640px) {
+  :root { --radius: 0.5rem }
+}
